@@ -33,6 +33,10 @@ Un fichier : `noms-de-famille-france.csv` (UTF-8, séparateur virgule).
 | `url` | L'adresse de la fiche complète, qui cite ses sources |
 | `publie_le` | La date de publication de la fiche |
 
+## Étude de décembre 2026 : les noms qui ne naissent plus
+
+Un second fichier, `etude-2026-12-noms-qui-ne-naissent-plus.csv`, recense les **5 080 noms de famille** donnés à au moins un enfant né en France entre 1891 et 1920 et à aucun enfant né entre 1991 et 2000 : naissances par décennie, graphies de l'INSEE fusionnées (ponctuation, espaces et accents), et une colonne qui signale les noms sans aucune naissance depuis 1981. Source : INSEE, fichier des noms (état civil), édition 2008 (https://www.insee.fr/fr/statistiques/3536630), réutilisé sous la Licence Ouverte. Article et limites : https://originenomdefamille.fr/blog/noms-de-famille-qui-ne-naissent-plus-insee
+
 ## D'où viennent les données
 
 Chaque fiche est rédigée par Origine Nom de Famille à partir de sources citées sur la fiche elle-même : fichier des personnes décédées de l'INSEE, registres paroissiaux et d'état civil, Gallica, archives départementales et dictionnaires de patronymes. La méthode est décrite sur la page [Méthode et sources](https://originenomdefamille.fr/methode-et-sources).
