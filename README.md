@@ -20,6 +20,14 @@ configs:
   data_files: atlas-2026-12-terminaisons.csv
 - config_name: atlas_naissances_par_nom_et_departement
   data_files: atlas-2026-12-naissances-par-nom-et-departement-*.csv
+- config_name: grande_migration_departements
+  data_files: grande-migration-2026-12-departements.csv
+- config_name: grande_migration_flux
+  data_files: grande-migration-2026-12-flux.csv
+- config_name: grande_migration_communes
+  data_files: grande-migration-2026-12-communes.csv
+- config_name: grande_migration_guerres
+  data_files: grande-migration-2026-12-guerres.csv
 - config_name: fiches
   data_files: noms-de-famille-france.csv
 - config_name: noms_qui_ne_naissent_plus
@@ -85,6 +93,32 @@ Où naissent les noms de famille ? L'atlas compte, nom par nom, le département 
 - INSEE, [fichier des noms](https://www.insee.fr/fr/statistiques/3536630), par département, édition 2008, naissances de 1891 à 2000.
 <!-- atlas:fin -->
 
+<!-- migration:debut -->
+## La grande migration des Français (décembre 2026)
+
+Où meurt-on quand on est né dans la Creuse, à Paris ou à La Réunion ? L'étude rapproche le lieu de naissance et le lieu de décès de **24 516 666 personnes** nées en France de 1890 à 1979 et mortes en France de 1970 à 2025, à 40 ans ou plus. Carte animée, 101 pages de département, méthode : https://originenomdefamille.fr/grande-migration-des-francais
+
+| Fichier | Lignes | Contenu |
+| --- | --- | --- |
+| `grande-migration-2026-12-departements.csv` | 101 | Une ligne par département de naissance : part morte sur place, part encore domiciliée dans le département, distances, trois premières destinations, part par décennie de naissance |
+| `grande-migration-2026-12-flux.csv` | 9 879 | Du département de naissance au département de décès, par décennie de naissance : à 40 ans et plus, puis au même âge (70 à 79 ans) |
+| `grande-migration-2026-12-communes.csv` | 29 426 | Une ligne par commune de naissance d'au moins 100 natifs suivis : part morte dans la commune et dans le département, distance médiane |
+| `grande-migration-2026-12-guerres.csv` | 342 | Les naissances déplacées par les deux guerres : trajets nettement plus fréquents qu'en temps ordinaire |
+
+### À savoir avant de s'en servir
+
+- **C'est le lieu du décès, pas celui du dernier domicile.** On meurt souvent à l'hôpital, parfois dans le département voisin. Les colonnes `etat_civil_…` du fichier des départements viennent d'une autre source, l'état civil de l'INSEE (décès de 1999 à 2020 et de 2023 à 2025), et permettent de mesurer l'écart.
+- **C'est le lieu de l'accouchement, pas celui de la résidence des parents.** Avec les maternités, les naissances se concentrent dans les villes à partir des années 1950.
+- Les générations récentes ne sont représentées que par leurs morts : les natifs des années 1970 suivis ici ont disparu entre 40 et 55 ans. Pour comparer deux générations, prendre les colonnes `…_morts_a_70_79_ans` (trajets) et `…_morts_a_70_79_ans_pct` (parts), au même âge, jamais les chiffres bruts. Pour l'outre-mer, elles ne comptent que les décès survenus depuis 1990.
+- Le fichier ne contient ni les personnes mortes avant 1970, ni la plupart de celles mortes à l'étranger.
+- Les départements sont ceux d'aujourd'hui : les naissances de l'ancienne Seine et de la Seine-et-Oise sont reclassées d'après la commune.
+- Mayotte repose sur 3 819 natifs, nés dans dix communes sur dix-sept : les codes de naissance des sept autres ont aussi servi à l'Indochine.
+- Les décès des natifs de l'étranger ne sont presque pas connus avant 1990 : les colonnes sur l'origine des morts d'un département partent de cette année-là.
+- **Aucun compte inférieur à dix** : la case porte `<10`, elle est vide, ou la ligne est absente. Les effectifs des trajets et des communes sont arrondis à la dizaine, pour qu'aucune soustraction ne permette de les retrouver.
+
+Source : INSEE, [fichier des personnes décédées](https://www.data.gouv.fr/fr/datasets/fichier-des-personnes-decedees/), Licence Ouverte 2.0 ; les oppositions déclarées à l'INSEE ont été retirées.
+<!-- migration:fin -->
+
 ## Étude de décembre 2026 : les noms qui ne naissent plus
 
 Le fichier `etude-2026-12-noms-qui-ne-naissent-plus.csv` recense les **5 080 noms de famille** donnés à au moins un enfant né en France entre 1891 et 1920 et à aucun enfant né entre 1991 et 2000 : naissances par décennie, graphies de l'INSEE fusionnées (ponctuation, espaces et accents), et une colonne qui signale les noms sans aucune naissance depuis 1981. Source : INSEE, fichier des noms (état civil), édition 2008 (https://www.insee.fr/fr/statistiques/3536630), réutilisé sous la Licence Ouverte. Article et limites : https://originenomdefamille.fr/blog/noms-de-famille-qui-ne-naissent-plus-insee
@@ -103,7 +137,7 @@ Licence [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/
 
 ## Mise à jour
 
-Le jeu est régénéré à partir des fiches publiées sur le site. Index des fiches : version du 7 décembre 2026. Atlas : version du 25 décembre 2026.
+Le jeu est régénéré à partir des fiches publiées sur le site. Index des fiches : version du 7 décembre 2026. Atlas : version du 25 décembre 2026. La grande migration des Français : version du 28 décembre 2026.
 
 ## Contact
 
