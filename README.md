@@ -38,6 +38,16 @@ configs:
   data_files: rues-2026-12-noms-eteints.csv
 - config_name: rues_hierarchie_voies
   data_files: rues-2026-12-hierarchie-voies.csv
+- config_name: legion_honneur_departements
+  data_files: legion-honneur-2026-12-departements.csv
+- config_name: legion_honneur_patronymes
+  data_files: legion-honneur-2026-12-patronymes.csv
+- config_name: legion_honneur_decennies_particules
+  data_files: legion-honneur-2026-12-decennies-et-particules.csv
+- config_name: legion_honneur_femmes_metiers_grades
+  data_files: legion-honneur-2026-12-femmes-metiers-et-grades.csv
+- config_name: legion_honneur_hors_metropole_monde
+  data_files: legion-honneur-2026-12-hors-metropole-et-monde.csv
 - config_name: fiches
   data_files: noms-de-famille-france.csv
 - config_name: noms_qui_ne_naissent_plus
@@ -149,6 +159,33 @@ Quels noms de famille dominent la voirie française, quelle est la part réelle 
 - Wikidata (entités humaines Q5, genre P21, métiers P106, dates P569/P570, liens P138), CC0.
 <!-- rues:fin -->
 
+<!-- legion:debut -->
+## Deux siècles de Légion d'honneur (1802-1977) (décembre 2026)
+
+Quels départements, quelles femmes et quels noms de famille ont réellement concentré les honneurs sur 175 ans ? L'étude croise les **381 156 dossiers historiques de la Base Léonore** (personnes décédées avant 1977, zéro sujet RGPD ; Archives nationales, export du 2 novembre 2026) avec l'archive complète de 2018 (381 156 lignes : noms de jeune fille `NOM-JF`, `NOM-MARI`, `DATE-REV`, vues numérisées), **27 593 notices Wikidata** et les fichiers INSEE (naissances 1891-2000, populations historiques 1901/1936/1962 et échantillon non tronqué de 7 578 764 décès INSEE pour les particules). Étude complète, moteur sur 115 579 patronymes et méthode : https://originenomdefamille.fr/legion-d-honneur
+
+| Fichier | Lignes | Contenu |
+| --- | --- | --- |
+| `legion-honneur-2026-12-departements.csv` | 101 | Une ligne par département actuel : effectifs, hommes, femmes, part de femmes, densité pour 10 000 hab. (1901/1936/1962), cohorte appariée 1891-1920, bascule du traité de Francfort (1780-1870 vs 1871-1918), particules |
+| `legion-honneur-2026-12-patronymes.csv` | 14 236 | Tous les patronymes comptant au moins 5 dossiers Léonore (particules inversées rétablies) : dossiers, femmes, mentions par nom de jeune fille, liens Wikidata, naissances INSEE (1891-1920 et 1891-2000), taux et indice de surreprésentation |
+| `legion-honneur-2026-12-decennies-et-particules.csv` | 20 | Évolution par décennie de naissance (1740-1939) : effectifs, part de femmes et courbe politique des particules « de / d' » |
+| `legion-honneur-2026-12-femmes-metiers-et-grades.csv` | 17 | Comparaison hommes / femmes vérifiée (Wikidata P166 et P106, hors 5 erreurs d'assignation de sexe) par grade (Chevalier à Grand-croix) et par grande famille de métier |
+| `legion-honneur-2026-12-hors-metropole-et-monde.csv` | 35 | Les 18 976 dossiers nés hors des 101 départements actuels : Algérie (1830-1962, 5 629 dossiers), Empire, anciens États européens de l'époque napoléonienne et monde |
+
+### À savoir avant de s'en servir
+
+- **Périmètre clos avant 1977** : aucun titulaire vivant ni décédé après 1977 ; la part de 0,63 % de femmes (2 405 dossiers) reflète 1802-1977 et non les promotions contemporaines.
+- **Incendie du Palais de Salm (mai 1871)** : les cohortes nées avant 1820 sont partiellement reconstituées.
+- **Biais de notoriété Wikidata (7,24 %)** : les statistiques de grades et métiers portent uniquement sur les notices liées à Wikidata et ne sont pas extrapolées aux 381 156 dossiers.
+- **Dénominateurs INSEE et choc démographique du XXe siècle** : les deux étalons (cohorte contemporaine 1891-1920 et siècle 1891-2000) sont publiés côte à côte afin de distinguer la surreprésentation historique de la contraction démographique du XXe siècle (dont la Shoah) sur certains patronymes alsaciens-lorrains.
+
+### Sources et licences
+
+- Archives nationales, [Base Léonore](https://www.data.gouv.fr/fr/datasets/base-de-donnees-leonore/) (export du 2 novembre 2026 + métadonnées complètes 2018), Licence Ouverte 2.0.
+- Wikidata (`P21`, `P106`, `P166`, `P570`, `frwiki`), CC0 1.0.
+- INSEE, fichier des noms (1891-2000), séries historiques de population (1876-2023), COG 1943+ et fichier des personnes décédées (1975-1995), Licence Ouverte 2.0.
+<!-- legion:fin -->
+
 ## Étude de décembre 2026 : les noms qui ne naissent plus
 
 Le fichier `etude-2026-12-noms-qui-ne-naissent-plus.csv` recense les **5 080 noms de famille** donnés à au moins un enfant né en France entre 1891 et 1920 et à aucun enfant né entre 1991 et 2000 : naissances par décennie, graphies de l'INSEE fusionnées (ponctuation, espaces et accents), et une colonne qui signale les noms sans aucune naissance depuis 1981. Source : INSEE, fichier des noms (état civil), édition 2008 (https://www.insee.fr/fr/statistiques/3536630), réutilisé sous la Licence Ouverte. Article et limites : https://originenomdefamille.fr/blog/noms-de-famille-qui-ne-naissent-plus-insee
@@ -167,7 +204,7 @@ Licence [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/
 
 ## Mise à jour
 
-Le jeu est régénéré à partir des fiches publiées sur le site. Index des fiches : version du 7 décembre 2026. Atlas : version du 25 décembre 2026. La grande migration des Français : version du 28 décembre 2026. Les noms de rues : version du 30 décembre 2026.
+Le jeu est régénéré à partir des fiches publiées sur le site. Index des fiches : version du 7 décembre 2026. Atlas : version du 25 décembre 2026. La grande migration des Français : version du 28 décembre 2026. Les noms de rues et Deux siècles de Légion d'honneur : versions du 30 décembre 2026.
 
 ## Contact
 
