@@ -28,6 +28,16 @@ configs:
   data_files: grande-migration-2026-12-communes.csv
 - config_name: grande_migration_guerres
   data_files: grande-migration-2026-12-guerres.csv
+- config_name: rues_departements
+  data_files: rues-2026-12-departements.csv
+- config_name: rues_patronymes
+  data_files: rues-2026-12-patronymes.csv
+- config_name: rues_personnalites
+  data_files: rues-2026-12-personnalites.csv
+- config_name: rues_noms_eteints
+  data_files: rues-2026-12-noms-eteints.csv
+- config_name: rues_hierarchie_voies
+  data_files: rues-2026-12-hierarchie-voies.csv
 - config_name: fiches
   data_files: noms-de-famille-france.csv
 - config_name: noms_qui_ne_naissent_plus
@@ -119,6 +129,26 @@ Où meurt-on quand on est né dans la Creuse, à Paris ou à La Réunion ? L'ét
 Source : INSEE, [fichier des personnes décédées](https://www.data.gouv.fr/fr/datasets/fichier-des-personnes-decedees/), Licence Ouverte 2.0 ; les oppositions déclarées à l'INSEE ont été retirées.
 <!-- migration:fin -->
 
+<!-- rues:debut -->
+## Les noms de famille gravés sur les plaques de rues de France (décembre 2026)
+
+Quels noms de famille dominent la voirie française, quelle est la part réelle de femmes selon le département et le type de voie (du boulevard à l'impasse), et quels patronymes éteints à l'état civil ne survivent plus aujourd'hui que sur une plaque de rue ? L'étude croise **2 189 651 voies uniques** (26 041 487 adresses dans les 101 départements, Base Adresse Nationale du 29 décembre 2026) avec les fichiers INSEE (patronymes 1891-2000, prénoms 1900-2025, décès) et Wikidata. Moteur de recherche par nom de famille, cartes et méthode : https://originenomdefamille.fr/noms-de-rues
+
+| Fichier | Lignes | Contenu |
+| --- | --- | --- |
+| `rues-2026-12-departements.csv` | 101 | Une ligne par département : voies BAN, part de personnalités, part de femmes (avec et sans saintes, en voies et en adresses postales), figure n° 1, noms éteints sur plaques |
+| `rues-2026-12-patronymes.csv` | 13 436 | Tous les noms de famille présents sur au moins 3 voies en France : voies de personnalités, microtoponymes, voies Saint-/Sainte- à part, adresses, naissances INSEE 1891-2000, statut d'extinction et ratio |
+| `rues-2026-12-personnalites.csv` | 4 509 | Toutes les personnalités identifiées dans Wikidata présentes sur au moins 3 voies : QID, genre, patronyme, domaine, dates, voies, adresses, répartition prestige/ordinaire/secondaire |
+| `rues-2026-12-noms-eteints.csv` | 329 | Les patronymes sans naissance INSEE en 1991-2000 qui survivent sur une plaque de rue de personnalité, avec berceau, exemple de voie et traces Wikidata / Léonore / Mémoire des Hommes |
+| `rues-2026-12-hierarchie-voies.csv` | 17 | Part des noms de femmes et d'hommes par type de voie (boulevard, avenue, place, rue, allée, impasse, square…) en nombre de voies et en adresses postales |
+
+### Sources et licences
+
+- Base Adresse Nationale (BAN), `adresses-france.csv.gz` (29 décembre 2026), IGN / DINUM / ANCT, Licence Ouverte 2.0.
+- INSEE, fichier des noms (1891-2000), fichier des prénoms (1900-2025) et fichier des personnes décédées, Licence Ouverte 2.0.
+- Wikidata (entités humaines Q5, genre P21, métiers P106, dates P569/P570, liens P138), CC0.
+<!-- rues:fin -->
+
 ## Étude de décembre 2026 : les noms qui ne naissent plus
 
 Le fichier `etude-2026-12-noms-qui-ne-naissent-plus.csv` recense les **5 080 noms de famille** donnés à au moins un enfant né en France entre 1891 et 1920 et à aucun enfant né entre 1991 et 2000 : naissances par décennie, graphies de l'INSEE fusionnées (ponctuation, espaces et accents), et une colonne qui signale les noms sans aucune naissance depuis 1981. Source : INSEE, fichier des noms (état civil), édition 2008 (https://www.insee.fr/fr/statistiques/3536630), réutilisé sous la Licence Ouverte. Article et limites : https://originenomdefamille.fr/blog/noms-de-famille-qui-ne-naissent-plus-insee
@@ -137,7 +167,7 @@ Licence [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/
 
 ## Mise à jour
 
-Le jeu est régénéré à partir des fiches publiées sur le site. Index des fiches : version du 7 décembre 2026. Atlas : version du 25 décembre 2026. La grande migration des Français : version du 28 décembre 2026.
+Le jeu est régénéré à partir des fiches publiées sur le site. Index des fiches : version du 7 décembre 2026. Atlas : version du 25 décembre 2026. La grande migration des Français : version du 28 décembre 2026. Les noms de rues : version du 30 décembre 2026.
 
 ## Contact
 
